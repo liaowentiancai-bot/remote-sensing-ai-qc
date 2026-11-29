@@ -1,0 +1,1 @@
+"""Local pansharpening workbench."""

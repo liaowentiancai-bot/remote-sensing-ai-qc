@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>遥感影像融合与质检</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/vision.css">
+  <script type="module" src="/static/app.js"></script>
+  <script type="module" src="/static/vision.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到工作区</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#vision">遥感影像融合与质检</a>
+      <nav class="navigation" aria-label="工作台导航">
+        <a href="#vision">视觉质检</a>
+        <a href="#preparation">数据准备</a>
+        <a href="#vision-evaluation">评估证据</a>
+      </nav>
+      <div class="header-actions">
+        <span class="service-state vision-service-state" id="vision-health" data-tone="neutral"><i aria-hidden="true"></i><span id="vision-health-label">检查视觉模型…</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <noscript><p class="feedback" data-tone="error">请启用 JavaScript 以导入、处理和查看影像。</p></noscript>
+    <section id="vision" aria-labelledby="vision-heading">
+      <div class="intro vision-intro">
+        <div>
+          <h1 id="vision-heading">影像对照与质检</h1>
+          <p>查看原始参考和融合结果，复核接缝与重影。</p>
+        </div>
+      </div>
+      <div class="panel vision-toolbar">
+        <div class="vision-case-control">
+          <label for="vision-case">审阅案例</label>
+          <div class="vision-select-wrap">
+            <select id="vision-case" disabled><option value="">正在读取案例…</option></select>
+            <button class="button quiet compact" id="vision-reload-cases" type="button" aria-label="刷新案例">刷新</button>
+          </div>
+          <p id="vision-case-source" class="vision-subline muted">等待案例记录</p>
+        </div>
+        <form id="vision-run-form" class="vision-run-form">
+          <label for="vision-mode">质检输入</label>
+          <div class="vision-run-controls">
+            <select id="vision-mode">
+              <option value="fused">仅融合影像</option>
+              <option value="pair" selected>原始与融合对照</option>
+              <option value="evidence">图像对照与质检证据</option>
+            </select>
+            <button id="vision-start" class="button primary" type="submit" disabled>运行视觉质检</button>
+          </div>
+          <p id="vision-model-note" class="vision-subline muted">正在检查视觉模型状态</p>
+        </form>
+        <p class="feedback vision-toolbar-feedback" id="vision-feedback" role="status" hidden></p>
+      </div>
+
+      <div class="vision-layout">
+        <section class="panel vision-viewer" aria-labelledby="vision-viewer-title">
+          <div class="vision-viewer-heading">
+            <div><h2 id="vision-viewer-title">影像对照</h2><p id="vision-size" class="muted">选择案例查看影像</p></div>
+            <label class="vision-show-clear"><input id="vision-show-clear" type="checkbox" checked> 显示无明显疑点的区域</label>
+          </div>
+          <div class="vision-comparison" id="vision-comparison">
+            <figure class="vision-image" id="vision-original-figure">
+              <figcaption><strong>原始参考</strong><a id="vision-open-original" target="_blank" rel="noopener noreferrer" hidden>打开原图</a></figcaption>
+              <div class="vision-frame">
+                <img id="vision-original" alt="案例原始参考影像" hidden>
+                <p id="vision-original-empty" class="vision-image-empty">等待原始参考影像</p>
+                <div id="vision-reference-box" class="vision-reference-box" aria-hidden="true" hidden></div>
+              </div>
+            </figure>
+            <figure class="vision-image" id="vision-fused-figure">
+              <figcaption><strong>融合影像</strong><a id="vision-open-fused" target="_blank" rel="noopener noreferrer" hidden>打开融合图</a></figcaption>
+              <div class="vision-frame">
+                <img id="vision-fused" alt="案例融合影像" hidden>
+                <p id="vision-fused-empty" class="vision-image-empty">等待融合影像</p>
+                <div id="vision-boxes" class="vision-boxes" aria-label="融合影像的质检区域"></div>
+              </div>
+            </figure>
+          </div>
+          <div class="vision-legend" aria-label="区域图例">
+            <span><i data-kind="seam" aria-hidden="true"></i>接缝</span>
+            <span><i data-kind="ghost" aria-hidden="true"></i>重影</span>
+            <span><i data-kind="uncertain" aria-hidden="true"></i>不确定</span>
+            <span><i data-kind="clear" aria-hidden="true"></i>无明显疑点</span>
+          </div>
+        </section>
+
+        <aside class="panel vision-review" aria-labelledby="vision-review-title">
+          <div class="vision-viewer-heading">
+            <div><h2 id="vision-review-title">审阅证据</h2><p class="muted" id="vision-review-count">等待质检结果</p></div>
+            <span class="pill" id="vision-run-badge" data-tone="neutral">未运行</span>
+          </div>
+          <div class="vision-review-body">
+            <div class="vision-history" id="vision-history" hidden>
+              <label for="vision-run-history">运行记录</label>
+              <select id="vision-run-history"></select>
+            </div>
+            <div class="vision-progress" id="vision-progress-wrap" hidden>
+              <progress id="vision-progress" aria-label="视觉质检进度"></progress>
+              <span id="vision-progress-label" role="status"></span>
+            </div>
+            <p id="vision-run-source" class="muted" hidden></p>
+            <p class="feedback" id="vision-run-error" role="status" hidden></p>
+            <p id="vision-review-empty" class="muted">选择案例与模式后运行质检。</p>
+            <ol class="vision-findings" id="vision-findings" aria-label="模型发现" hidden></ol>
+            <article class="vision-evidence" id="vision-evidence" aria-labelledby="vision-evidence-title" hidden>
+              <header><h3 id="vision-evidence-title">区域证据</h3><span class="pill" id="vision-finding-review" data-tone="neutral">待复核</span></header>
+              <p class="muted" id="vision-evidence-coords"></p>
+              <div id="vision-evidence-text"></div>
+              <div class="vision-evidence-actions">
+                <button type="button" class="button secondary compact" id="vision-confirm">确认判断</button>
+                <button type="button" class="button quiet compact" id="vision-dismiss">排除此判断</button>
+              </div>
+            </article>
+            <p class="feedback" id="vision-review-feedback" role="status" hidden></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="vision-evaluation" class="section" aria-labelledby="vision-evaluation-heading">
+      <header class="section-heading"><div><h2 id="vision-evaluation-heading">视觉质检评估</h2><p>比较规则、模型和组合策略的检出与复核负担。</p></div><a href="#evaluation" class="button quiet compact">融合模型基线</a></header>
+      <article class="panel evaluation-panel" id="vision-evaluation-content" aria-live="polite"><p class="muted">正在读取评估记录…</p></article>
+    </section>
+
+    <div id="preparation" class="section">
+    <section aria-labelledby="workspace-heading" id="workspace">
+      <div class="intro">
+        <div>
+          <h2 class="preparation-heading" id="workspace-heading">融合数据准备</h2>
+          <p>导入同景 PAN 与 MS，核对预检结果后提交融合。</p>
+        </div>
+        <div class="preparation-actions">
+          <span class="service-state" id="service-state" data-tone="neutral"><i aria-hidden="true"></i><span id="service-label">检查融合模型…</span></span>
+          <button class="button primary" id="open-upload" type="button"><span aria-hidden="true">＋</span> 导入影像</button>
+        </div>
+      </div>
+      <dl class="workspace-stats preparation-stats">
+        <div><dt>已导入</dt><dd id="stat-scenes">—</dd></div>
+        <div><dt>可提交</dt><dd id="stat-ready">—</dd></div>
+        <div><dt>处理中</dt><dd id="stat-processing">—</dd></div>
+      </dl>
+
+      <div class="workbench">
+        <section class="panel library" aria-labelledby="library-heading">
+          <div class="panel-top">
+            <div><h2 id="library-heading">影像列表</h2><p id="library-summary" class="muted">正在读取影像…</p></div>
+            <button class="button quiet compact" id="reload-scenes" type="button">刷新</button>
+          </div>
+          <div class="library-controls">
+            <label class="sr-only" for="scene-search">搜索景名</label>
+            <input class="search-input" id="scene-search" type="search" placeholder="搜索景名或来源" autocomplete="off">
+            <label class="sr-only" for="scene-filter">按预检状态筛选</label>
+            <select id="scene-filter"><option value="all">全部状态</option><option value="ready">可提交</option><option value="review">需复核</option><option value="blocked">未通过</option></select>
+          </div>
+          <label class="select-all"><input id="select-ready" type="checkbox" disabled> <span>选择可提交影像</span></label>
+          <p class="feedback inset" id="scenes-feedback" role="status" hidden></p>
+          <ul class="scene-list" id="scene-list" aria-label="已导入影像"></ul>
+        </section>
+
+        <div class="scene-workspace">
+          <section class="panel viewer" aria-labelledby="viewer-heading">
+            <div class="panel-top viewer-top">
+              <div class="constrained">
+                <h2 id="viewer-heading">影像预览</h2>
+                <p class="muted" id="viewer-meta">从影像列表选择一景</p>
+              </div>
+              <div class="segmented" id="preview-modes" aria-label="预览类型" hidden></div>
+            </div>
+            <div class="viewport" id="viewport">
+              <img id="scene-image" alt="" hidden>
+              <div class="viewport-placeholder" id="viewport-placeholder">
+                <span class="tile-mark" aria-hidden="true"></span>
+                <strong id="preview-placeholder-title">等待影像预览</strong>
+                <span id="preview-placeholder-note">选择一景查看可用的真实图像</span>
+              </div>
+              <span class="viewport-caption" id="viewport-caption" hidden></span>
+            </div>
+            <div class="viewer-footer">
+              <span id="viewer-provenance">预览保留影像来源</span>
+              <a id="preview-open" target="_blank" rel="noopener noreferrer" hidden>在新窗口查看</a>
+            </div>
+          </section>
+
+          <section class="panel preflight" aria-labelledby="preflight-heading">
+            <div class="panel-top">
+              <h2 id="preflight-heading">预检结果</h2>
+              <span class="pill" id="preflight-status" data-tone="neutral">未选择</span>
+            </div>
+            <div id="preflight-content" class="preflight-content">
+              <p class="muted">选择影像后查看坐标、波段和预检发现。</p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel batch" id="batch" aria-labelledby="batch-heading">
+        <div class="batch-intro">
+          <h2 id="batch-heading">批量处理</h2>
+          <p id="batch-selection" class="muted">未选择影像</p>
+        </div>
+        <form class="batch-form" id="batch-form">
+          <label>分块边长（像素）<input id="tile-size" type="number" min="64" max="1024" step="1" value="256" required></label>
+          <label>重叠宽度（像素）<input id="overlap" type="number" min="0" max="128" step="1" value="32" required></label>
+          <button class="button primary" id="submit-batch" type="submit" disabled>提交处理</button>
+        </form>
+        <p id="batch-feedback" class="feedback" role="status" hidden></p>
+        <details class="assistant">
+          <summary><span>任务助手</span><span id="agent-status" class="muted">正在检查可用性</span></summary>
+          <div class="assistant-body">
+            <form id="agent-form">
+              <label for="agent-message">处理要求</label>
+              <textarea id="agent-message" rows="3" maxlength="500" placeholder="例如，选出通过预检的影像，跳过需要复核的影像。" required></textarea>
+              <div class="agent-examples" id="agent-examples" aria-label="规则草稿示例" hidden>
+                <button class="button quiet compact" type="button" data-prompt="选择全部通过预检的影像">选择全部通过预检的影像</button>
+                <button class="button quiet compact" type="button" data-prompt="选择当前勾选的影像">选择当前勾选的影像</button>
+              </div>
+              <button class="button secondary" id="generate-plan" type="submit">生成任务草稿</button>
+            </form>
+            <div class="assistant-result" id="agent-plan" hidden></div>
+            <p class="feedback" id="agent-feedback" role="status" hidden></p>
+          </div>
+        </details>
+      </section>
+    </section>
+
+    <section id="jobs" class="section" aria-labelledby="jobs-heading">
+      <header class="section-heading"><div><h2 id="jobs-heading">处理任务与质检</h2><p>查看批次进度、复核发现和可下载产物。</p></div><button class="button quiet" id="reload-jobs" type="button">刷新任务</button></header>
+      <p class="feedback" id="jobs-feedback" role="status" hidden></p>
+      <div class="jobs-grid">
+        <div class="panel jobs-list">
+          <div class="jobs-table-wrap">
+            <table>
+              <caption class="sr-only">影像处理任务</caption>
+              <thead><tr><th scope="col">影像</th><th scope="col">状态</th><th scope="col">进度</th><th scope="col">操作</th></tr></thead>
+              <tbody id="jobs-table"></tbody>
+            </table>
+          </div>
+          <div class="empty-block" id="jobs-empty">尚无处理任务。通过预检的影像可从上方批量提交。</div>
+        </div>
+        <article class="panel job-detail" aria-labelledby="job-detail-heading">
+          <div class="panel-top"><h3 id="job-detail-heading">任务详情</h3><span class="pill" id="job-detail-status" data-tone="neutral">未选择</span></div>
+          <div id="job-detail-content" class="job-detail-content"><p class="muted">从任务列表打开一项以检查产物和质检证据。</p></div>
+          <p class="feedback" id="job-detail-feedback" role="status" hidden></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="evaluation" class="section" aria-labelledby="evaluation-heading">
+      <header class="section-heading"><div><h2 id="evaluation-heading">融合模型基线</h2><p>查看有真值的全色锐化实验和对照样本。</p></div><span class="pill" id="evaluation-status" data-tone="neutral">加载中</span></header>
+      <article class="panel evaluation-panel" id="evaluation-content" aria-live="polite">
+        <p class="muted">正在读取实验记录…</p>
+      </article>
+    </section>
+    </div>
+  </main>
+
+  <dialog id="upload-dialog" aria-labelledby="upload-heading">
+    <div class="dialog-heading">
+      <h2 id="upload-heading">导入同景影像</h2>
+      <button class="button quiet compact" id="close-upload" type="button" aria-label="关闭导入窗口">关闭</button>
+    </div>
+    <form id="upload-form" enctype="multipart/form-data">
+      <label>景名<input id="scene-name" name="name" maxlength="120" placeholder="填写可区分的影像名称" required autofocus></label>
+      <label class="file-field"><strong>全色影像 <span>PAN</span></strong><input id="pan-file" name="pan" type="file" accept=".tif,.tiff,image/tiff" required><small id="pan-meta">选择单波段 GeoTIFF</small></label>
+      <label class="file-field"><strong>多光谱影像 <span>MS</span></strong><input id="ms-file" name="ms" type="file" accept=".tif,.tiff,image/tiff" required><small id="ms-meta">选择多波段 GeoTIFF</small></label>
+      <p class="feedback" id="upload-feedback" role="status" hidden></p>
+      <div class="dialog-actions"><button class="button primary" id="submit-upload" type="submit">导入并预检</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
