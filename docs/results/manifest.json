@@ -1,0 +1,216 @@
+{
+  "public_reproduction_commit": "c0b17e991251fcf42595a212e5d7d14655a07a71",
+  "training_git_base_recorded_in_local_archive": "6c5f4d285750afd150e769b73a0f9ec7cf6838b7",
+  "training_source_sha256": {
+    "train.py": "589976d6d35fb168846a0e467af83e5bee9e05a60579514ed6a9ed541ddbc066",
+    "data.py": "0ed5f4c1c1243b3b631c209f97b13cd14e173ab6b111d45e5aef39201d9bfcab",
+    "model/network.py": "857e80552df870c71d6cda932815b3182a7b3078b670eee3e701c864f5c0d5f5",
+    "model/blocks.py": "1af36c8d9f0d26fe75de592537a6bc164750a34ddc38260110f557de4d4d45c1",
+    "model/inference.py": "de8187c5daf4ffdaf32bf37092956259f878ecf64714297f7425e2c3e9624578"
+  },
+  "source_scope": "The listed training source files match the Git blobs of the public commit. The archive did not record a complete source fingerprint for each subsequent benchmark.",
+  "datasets": {
+    "train": {
+      "archived_filename": "train_wv3.h5",
+      "reproduction_path": "data/train_wv3.h5",
+      "size_bytes": 619317416,
+      "sha256": "ba883e57408d1f3c2263cc2818a9fbbf2dbe8e62554c531288f9e8bf9f59dc87",
+      "sample_count": 1080,
+      "arrays": {
+        "gt": {
+          "shape": [
+            1080,
+            8,
+            64,
+            64
+          ],
+          "dtype": "float64"
+        },
+        "lms": {
+          "shape": [
+            1080,
+            8,
+            64,
+            64
+          ],
+          "dtype": "float64"
+        },
+        "ms": {
+          "shape": [
+            1080,
+            8,
+            16,
+            16
+          ],
+          "dtype": "float64"
+        },
+        "pan": {
+          "shape": [
+            1080,
+            1,
+            64,
+            64
+          ],
+          "dtype": "float64"
+        }
+      }
+    },
+    "holdout": {
+      "archived_filename": "valid_wv3.h5",
+      "reproduction_path": "data/test_wv3.h5",
+      "size_bytes": 183504896,
+      "sha256": "00db0d62f63693410935208e287aea21a736d11840d92eedd2d093c99be5314a",
+      "sample_count": 20,
+      "arrays": {
+        "gt": {
+          "shape": [
+            20,
+            8,
+            256,
+            256
+          ],
+          "dtype": "float64"
+        },
+        "lms": {
+          "shape": [
+            20,
+            8,
+            256,
+            256
+          ],
+          "dtype": "float64"
+        },
+        "ms": {
+          "shape": [
+            20,
+            8,
+            64,
+            64
+          ],
+          "dtype": "float64"
+        },
+        "pan": {
+          "shape": [
+            20,
+            1,
+            256,
+            256
+          ],
+          "dtype": "float64"
+        }
+      }
+    }
+  },
+  "training": {
+    "parameters": {
+      "epochs": 6,
+      "batch_size": 16,
+      "learning_rate": 0.0005,
+      "gradient_weight": 0.1,
+      "feature_channels": 16,
+      "iterations": 2,
+      "blocks_per_stage": 2,
+      "seed": 3047,
+      "split_seed": 3047,
+      "train_samples": 864,
+      "valid_samples": 216,
+      "scale": 2047.0,
+      "device": "cuda"
+    },
+    "environment": {
+      "python": "3.14.0",
+      "torch": "2.11.0+cu128",
+      "numpy": "2.4.4",
+      "h5py": "3.16.0",
+      "cuda": "12.8",
+      "device_name": "NVIDIA GeForce RTX 5060 Ti",
+      "deterministic_algorithms": false
+    }
+  },
+  "checkpoints": {
+    "raw_pan": {
+      "reproduction_path": "outputs/wv3-pilot/raw_pan/best.pt",
+      "checkpoint_sha256": "10365b2b23ab3cbe728fa2c294b1d90156073a8aa7c51761b86f1eada1bfb198",
+      "checkpoint_epoch": 6,
+      "model_config": {
+        "ms_channels": 8,
+        "feature_channels": 16,
+        "iterations": 2,
+        "blocks_per_stage": 2,
+        "guidance": "raw_pan"
+      }
+    },
+    "sobel": {
+      "reproduction_path": "outputs/wv3-pilot/sobel/best.pt",
+      "checkpoint_sha256": "b3fca568cde5b5c3e73ca15fb46307c14cbdfb7e69d703cbd5139f2411963a34",
+      "checkpoint_epoch": 6,
+      "model_config": {
+        "ms_channels": 8,
+        "feature_channels": 16,
+        "iterations": 2,
+        "blocks_per_stage": 2,
+        "guidance": "sobel"
+      }
+    }
+  },
+  "holdout_evaluation": {
+    "sample_indices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "lms_baseline": "Read from the lms array supplied by the archived H5.",
+    "protocol": {
+      "task": "reduced-resolution full-reference pansharpening",
+      "ratio": 4,
+      "dn_scale": 2047.0,
+      "subset_seed": 3047,
+      "device": "cuda",
+      "aggregation": "arithmetic mean of per-image metric values",
+      "data_range": 1.0,
+      "normalization": "clip input and reference DN to [0,dn_scale]; normalize and clip predictions to [0,1]",
+      "sam": "mean angle in degrees, excluding zero reference spectra; zero prediction on valid truth is 90 degrees",
+      "ergas": "ratio-aware per-band error excluding zero-mean truth bands",
+      "holdout": "recorded matching-file split overlap is rejected; scene independence requires additional provenance"
+    },
+    "means": {
+      "lms": {
+        "psnr": 27.073129521931314,
+        "sam_deg": 5.8341435493538345,
+        "ergas": 7.12830667124601,
+        "rmse": 0.04606147299267446
+      },
+      "sobel": {
+        "psnr": 29.678034925805584,
+        "sam_deg": 6.123141814945461,
+        "ergas": 5.257789458143251,
+        "rmse": 0.033271565319015525
+      },
+      "raw_pan": {
+        "psnr": 30.584281765306223,
+        "sam_deg": 5.83144337426671,
+        "ergas": 4.7783439042665865,
+        "rmse": 0.02988575036569909
+      }
+    },
+    "archived_original_csv_sha256": "9df533357e39c17ed484e3f066b22951ca4a344fdb4457ff3863bea34421c85b",
+    "published_csv_utf8_lf_sha256": "84a29106cb29570da91198001609d35ff42a3cc647bafba6232ce331ec438ab3"
+  }
+}

@@ -1,0 +1,762 @@
+{
+  "native_window": {
+    "generated_at_utc": "2026-11-29T12:35:34.964027+00:00",
+    "scope": "One contiguous native-grid window from a real geographic acquisition, with no ground truth or cross-sensor quality comparison.",
+    "checkpoint_sha256": "10365b2b23ab3cbe728fa2c294b1d90156073a8aa7c51761b86f1eada1bfb198",
+    "model_config": {
+      "ms_channels": 8,
+      "feature_channels": 16,
+      "iterations": 2,
+      "blocks_per_stage": 2,
+      "guidance": "raw_pan"
+    },
+    "radiometry": "The atmospheric-compensated ARD assets use a different product encoding from the archived 11-bit training inputs. This benchmark uses the 10,000 DN observed source ceiling to avoid input clipping. Accuracy against fused ground truth was not evaluated.",
+    "runtime": {
+      "device": "cuda",
+      "torch_version": "2.11.0+cu128",
+      "compiled_cuda_version": "12.8",
+      "cuda_device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda_device_total_mib": 16310.5625,
+      "gdal_version": "3.12.2",
+      "torch_cpu_threads": 2
+    },
+    "measurement_scope": {
+      "pipeline_wall_seconds": "One sequential run with no inference warm-up. Includes preflight, windowed reads, CUDA inference, GeoTIFF writes, spectral/seam diagnostics and preview. Separately measured model load and source acquisition are excluded.",
+      "cuda_memory": "PyTorch peak allocated and reserved CUDA memory including resident model weights. Driver/context overhead and other processes are excluded. No reported CUDA memory on CPU.",
+      "seams": "Weighted means from the pipeline's sampled tile boundaries and adjacent in-tile jumps. Both can contain genuine scene edges. The bounded crop also compares with the single-pass prediction."
+    },
+    "model_load_seconds": 0.09921229999963543,
+    "benchmark_wall_seconds": 50.343349099999614,
+    "source": {
+      "source": "Maxar Open Data Program",
+      "catalog": "https://registry.opendata.aws/digital-globe-open-data/",
+      "license": "CC BY-NC 4.0",
+      "stac_url": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00.json",
+      "stac_sha256": "e0de8240d2577600f7a572fafb885064d83821ca5dc6c9f1939b904db793817a",
+      "asset_urls": {
+        "pan_analytic": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00-pan.tif",
+        "ms_analytic": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00-ms.tif"
+      },
+      "catalog_id": "10400100A4C67F00",
+      "native_shape_yx": {
+        "pan_analytic": [
+          14860,
+          14860
+        ],
+        "ms_analytic": [
+          3715,
+          3715
+        ]
+      },
+      "method": "One contiguous native-grid window per analytic asset. Pixel values preserved; MS bands ordered as documented by the item STAC. No resampling, tiling repetition, or synthetic georeference.",
+      "crops": {
+        "pan": {
+          "file": "pan.tif",
+          "sha256": "dfeee73d6a6cc435bc59b3a55fe561310ccb9ce7bd1b8f9bff8f2fefef22a9b3",
+          "bytes": 26435750,
+          "shape_yx": [
+            4096,
+            4096
+          ],
+          "transform": [
+            0.35750336473755046,
+            0.0,
+            666674.1672274562,
+            0.0,
+            -0.35750336473755046,
+            1532776.7076043067
+          ],
+          "source_window_xywh": [
+            5120,
+            6656,
+            4096,
+            4096
+          ],
+          "source_band_indexes": [
+            1
+          ]
+        },
+        "ms": {
+          "file": "ms.tif",
+          "sha256": "0f3453a8c034f502ae934ba5e3ee63121ac31d1eac2fdfd73e64f665178f4ec5",
+          "bytes": 13670446,
+          "shape_yx": [
+            1024,
+            1024
+          ],
+          "transform": [
+            1.4300134589502018,
+            0.0,
+            666674.1672274562,
+            0.0,
+            -1.4300134589502018,
+            1532776.7076043067
+          ],
+          "source_window_xywh": [
+            1280,
+            1664,
+            1024,
+            1024
+          ],
+          "source_band_indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        }
+      }
+    },
+    "tiled_scene": {
+      "pipeline_wall_seconds": 38.147251600003074,
+      "cuda_memory": {
+        "peak_allocated_mib": 225.1279296875,
+        "peak_reserved_mib": 402.0
+      },
+      "parameters": {
+        "tile_size": 512,
+        "halo_pixels_per_edge": 32,
+        "core_size": 448,
+        "normalization_max_dn": 10000.0,
+        "ms_resampling": "bilinear",
+        "stitching": "overlapping context, write only each disjoint tile core",
+        "model": "GGPNet"
+      },
+      "processing": {
+        "device": "cuda:0",
+        "processed_tiles": 100,
+        "valid_pixels": 16777216,
+        "nodata_pixels": 0,
+        "valid_fraction": 1.0,
+        "clipped_input_values": 0,
+        "clipped_output_values": 170460
+      },
+      "output": {
+        "crs": "EPSG:32647",
+        "transform": [
+          0.35750336473755046,
+          0.0,
+          666674.1672274562,
+          0.0,
+          -0.35750336473755046,
+          1532776.7076043067
+        ],
+        "width": 4096,
+        "height": 4096,
+        "band_count": 8,
+        "nodata": -9999.0,
+        "dtype": "float32",
+        "units": "input digital numbers"
+      },
+      "output_size_bytes": 418434032,
+      "seams": {
+        "sampled_boundary_count": 10,
+        "valid_pixel_pairs": 10240,
+        "weighted_cross_boundary_mae_dn": 138.94847412109374,
+        "weighted_nearby_mae_dn": 139.01284103393556,
+        "cross_to_nearby_ratio": 0.9995369714598804
+      }
+    },
+    "reference_crop": {
+      "pan_window_within_benchmarked_crop_xywh": [
+        1536,
+        1536,
+        1024,
+        1024
+      ],
+      "comparison_scope": "Same crop and checkpoint. Fixed tile core grid across halos. Whole-crop output is a numerical reference and supplies no fused ground truth.",
+      "comparison_units": "Absolute per-band differences divided by the selected source DN normalization, limited to common valid pixels.",
+      "seam_radius_in_pan_pixels": 2,
+      "whole_crop": {
+        "pipeline_wall_seconds": 3.502577100000053,
+        "cuda_memory": {
+          "peak_allocated_mib": 868.1279296875,
+          "peak_reserved_mib": 1282.0
+        },
+        "parameters": {
+          "tile_size": 1024,
+          "halo_pixels_per_edge": 0,
+          "core_size": 1024,
+          "normalization_max_dn": 10000.0,
+          "ms_resampling": "bilinear",
+          "stitching": "overlapping context, write only each disjoint tile core",
+          "model": "GGPNet"
+        },
+        "processing": {
+          "device": "cuda:0",
+          "processed_tiles": 1,
+          "valid_pixels": 1048576,
+          "nodata_pixels": 0,
+          "valid_fraction": 1.0,
+          "clipped_input_values": 0,
+          "clipped_output_values": 14313
+        },
+        "output": {
+          "crs": "EPSG:32647",
+          "transform": [
+            0.35750336473755046,
+            0.0,
+            667223.2923956931,
+            0.0,
+            -0.35750336473755046,
+            1532227.5824360698
+          ],
+          "width": 1024,
+          "height": 1024,
+          "band_count": 8,
+          "nodata": -9999.0,
+          "dtype": "float32",
+          "units": "input digital numbers"
+        },
+        "output_size_bytes": 26152331,
+        "seams": {
+          "sampled_boundary_count": 0,
+          "valid_pixel_pairs": 0,
+          "weighted_cross_boundary_mae_dn": null,
+          "weighted_nearby_mae_dn": null,
+          "cross_to_nearby_ratio": null
+        }
+      },
+      "tiled": [
+        {
+          "pipeline_wall_seconds": 3.056444999998348,
+          "cuda_memory": {
+            "peak_allocated_mib": 172.3935546875,
+            "peak_reserved_mib": 298.0
+          },
+          "parameters": {
+            "tile_size": 448,
+            "halo_pixels_per_edge": 0,
+            "core_size": 448,
+            "normalization_max_dn": 10000.0,
+            "ms_resampling": "bilinear",
+            "stitching": "overlapping context, write only each disjoint tile core",
+            "model": "GGPNet"
+          },
+          "processing": {
+            "device": "cuda:0",
+            "processed_tiles": 9,
+            "valid_pixels": 1048576,
+            "nodata_pixels": 0,
+            "valid_fraction": 1.0,
+            "clipped_input_values": 0,
+            "clipped_output_values": 15360
+          },
+          "output": {
+            "crs": "EPSG:32647",
+            "transform": [
+              0.35750336473755046,
+              0.0,
+              667223.2923956931,
+              0.0,
+              -0.35750336473755046,
+              1532227.5824360698
+            ],
+            "width": 1024,
+            "height": 1024,
+            "band_count": 8,
+            "nodata": -9999.0,
+            "dtype": "float32",
+            "units": "input digital numbers"
+          },
+          "output_size_bytes": 26166630,
+          "seams": {
+            "sampled_boundary_count": 4,
+            "valid_pixel_pairs": 4096,
+            "weighted_cross_boundary_mae_dn": 205.205810546875,
+            "weighted_nearby_mae_dn": 201.94951248168945,
+            "cross_to_nearby_ratio": 1.016124317534467
+          },
+          "normalized_absolute_delta": {
+            "overall": {
+              "valid_pixels": 1048576,
+              "mean_absolute_delta": 0.00029680991428904235,
+              "p95_absolute_delta": 0.00012555542343761772,
+              "p99_absolute_delta": 0.00795366894453764,
+              "max_absolute_delta": 0.3989656865596771
+            },
+            "seam": {
+              "valid_pixels": 16320,
+              "mean_absolute_delta": 0.013167556375265121,
+              "p95_absolute_delta": 0.03732462227344513,
+              "p99_absolute_delta": 0.067508764564991,
+              "max_absolute_delta": 0.3989656865596771
+            },
+            "interior": {
+              "valid_pixels": 1032256,
+              "mean_absolute_delta": 9.332302579423413e-05,
+              "p95_absolute_delta": 0.00010414428834337741,
+              "p99_absolute_delta": 0.001822934951633215,
+              "max_absolute_delta": 0.05821787193417549
+            }
+          }
+        },
+        {
+          "pipeline_wall_seconds": 3.1650112999996054,
+          "cuda_memory": {
+            "peak_allocated_mib": 224.6279296875,
+            "peak_reserved_mib": 398.0
+          },
+          "parameters": {
+            "tile_size": 512,
+            "halo_pixels_per_edge": 32,
+            "core_size": 448,
+            "normalization_max_dn": 10000.0,
+            "ms_resampling": "bilinear",
+            "stitching": "overlapping context, write only each disjoint tile core",
+            "model": "GGPNet"
+          },
+          "processing": {
+            "device": "cuda:0",
+            "processed_tiles": 9,
+            "valid_pixels": 1048576,
+            "nodata_pixels": 0,
+            "valid_fraction": 1.0,
+            "clipped_input_values": 0,
+            "clipped_output_values": 14326
+          },
+          "output": {
+            "crs": "EPSG:32647",
+            "transform": [
+              0.35750336473755046,
+              0.0,
+              667223.2923956931,
+              0.0,
+              -0.35750336473755046,
+              1532227.5824360698
+            ],
+            "width": 1024,
+            "height": 1024,
+            "band_count": 8,
+            "nodata": -9999.0,
+            "dtype": "float32",
+            "units": "input digital numbers"
+          },
+          "output_size_bytes": 26153137,
+          "seams": {
+            "sampled_boundary_count": 4,
+            "valid_pixel_pairs": 4096,
+            "weighted_cross_boundary_mae_dn": 154.47856903076172,
+            "weighted_nearby_mae_dn": 160.19031524658203,
+            "cross_to_nearby_ratio": 0.9643439979063142
+          },
+          "normalized_absolute_delta": {
+            "overall": {
+              "valid_pixels": 1048576,
+              "mean_absolute_delta": 3.239220677642152e-05,
+              "p95_absolute_delta": 8.51074219099246e-05,
+              "p99_absolute_delta": 0.00012064209295203909,
+              "max_absolute_delta": 0.00030590820824727416
+            },
+            "seam": {
+              "valid_pixels": 16320,
+              "mean_absolute_delta": 3.415188257349655e-05,
+              "p95_absolute_delta": 9.151642007054761e-05,
+              "p99_absolute_delta": 0.00012642281944863498,
+              "max_absolute_delta": 0.00023671875533182174
+            },
+            "interior": {
+              "valid_pixels": 1032256,
+              "mean_absolute_delta": 3.236438715248369e-05,
+              "p95_absolute_delta": 8.499756222590804e-05,
+              "p99_absolute_delta": 0.00012053222599206492,
+              "max_absolute_delta": 0.00030590820824727416
+            }
+          }
+        }
+      ]
+    }
+  },
+  "whole_asset": {
+    "generated_at_utc": "2026-11-29T12:48:40.083499+00:00",
+    "scope": "The full native raster extent of one published WorldView-3 ARD asset pair and its source coverage mask.",
+    "checkpoint_sha256": "10365b2b23ab3cbe728fa2c294b1d90156073a8aa7c51761b86f1eada1bfb198",
+    "model_config": {
+      "ms_channels": 8,
+      "feature_channels": 16,
+      "iterations": 2,
+      "blocks_per_stage": 2,
+      "guidance": "raw_pan"
+    },
+    "radiometry": "The atmospheric-compensated ARD assets use a different product encoding from the archived 11-bit training inputs. This benchmark uses the 10,000 DN observed source ceiling to avoid input clipping. Accuracy against fused ground truth was not evaluated.",
+    "runtime": {
+      "device": "cuda",
+      "torch_version": "2.11.0+cu128",
+      "compiled_cuda_version": "12.8",
+      "cuda_device": "NVIDIA GeForce RTX 5060 Ti",
+      "cuda_device_total_mib": 16310.5625,
+      "gdal_version": "3.12.2",
+      "torch_cpu_threads": 2
+    },
+    "measurement_scope": {
+      "pipeline_wall_seconds": "One sequential run with no inference warm-up. Includes preflight, windowed reads, CUDA inference, GeoTIFF writes, spectral/seam diagnostics and preview. Separately measured model load and source acquisition are excluded.",
+      "cuda_memory": "PyTorch peak allocated and reserved CUDA memory including resident model weights. Driver/context overhead and other processes are excluded. No reported CUDA memory on CPU.",
+      "seams": "Weighted means from the pipeline's sampled tile boundaries and adjacent in-tile jumps. Both can contain genuine scene edges. The bounded crop also compares with the single-pass prediction."
+    },
+    "model_load_seconds": 0.09576000000015483,
+    "benchmark_wall_seconds": 474.8424840999978,
+    "source": {
+      "source": "Maxar Open Data Program",
+      "catalog": "https://registry.opendata.aws/digital-globe-open-data/",
+      "license": "CC BY-NC 4.0",
+      "stac_url": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00.json",
+      "stac_sha256": "e0de8240d2577600f7a572fafb885064d83821ca5dc6c9f1939b904db793817a",
+      "asset_urls": {
+        "pan_analytic": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00-pan.tif",
+        "ms_analytic": "https://maxar-opendata.s3.amazonaws.com/events/Earthquake-Myanmar-March-2025/ard/47/122022102203/2025-02-14/10400100A4C67F00-ms.tif"
+      },
+      "catalog_id": "10400100A4C67F00",
+      "native_shape_yx": {
+        "pan_analytic": [
+          14860,
+          14860
+        ],
+        "ms_analytic": [
+          3715,
+          3715
+        ]
+      },
+      "local_originals": {
+        "pan_analytic": {
+          "bytes": 330225796,
+          "sha256": "aa866c540982423454068af409848df06e7e286976658fcae04251338df0412e"
+        },
+        "ms_analytic": {
+          "bytes": 169895422,
+          "sha256": "64e5a2232a0a68d8a4d3c43986b01fb9edb2384809fe3a5e76457b7cbbae69ac"
+        }
+      },
+      "method": "The original analytic windows and their masks are copied at native resolution. Pixel values are preserved, with MS bands ordered as documented by the item STAC.",
+      "crops": {
+        "pan": {
+          "file": "pan.tif",
+          "sha256": "7263855d345efab2a892cb3c410ae08ad21da4a3ca2ead87f23877d0ac03c61f",
+          "bytes": 246217796,
+          "shape_yx": [
+            14860,
+            14860
+          ],
+          "transform": [
+            0.35750336473755046,
+            0.0,
+            664843.75,
+            0.0,
+            -0.35750336473755046,
+            1535156.25
+          ],
+          "source_window_xywh": [
+            0,
+            0,
+            14860,
+            14860
+          ],
+          "source_band_indexes": [
+            1
+          ],
+          "valid_pixel_count": 156253101
+        },
+        "ms": {
+          "file": "ms.tif",
+          "sha256": "c9f133a66aff9581765ab0e54733918d6fdf528eb2121d94c6791d813b776bd8",
+          "bytes": 127683410,
+          "shape_yx": [
+            3715,
+            3715
+          ],
+          "transform": [
+            1.4300134589502018,
+            0.0,
+            664843.75,
+            0.0,
+            -1.4300134589502018,
+            1535156.25
+          ],
+          "source_window_xywh": [
+            0,
+            0,
+            3715,
+            3715
+          ],
+          "source_band_indexes": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "valid_pixel_count": 9767222
+        }
+      }
+    },
+    "tiled_scene": {
+      "pipeline_wall_seconds": 467.75360560000263,
+      "cuda_memory": {
+        "peak_allocated_mib": 225.1279296875,
+        "peak_reserved_mib": 418.0
+      },
+      "parameters": {
+        "tile_size": 512,
+        "halo_pixels_per_edge": 32,
+        "core_size": 448,
+        "normalization_max_dn": 10000.0,
+        "ms_resampling": "bilinear",
+        "stitching": "overlapping context, write only each disjoint tile core",
+        "model": "GGPNet"
+      },
+      "processing": {
+        "device": "cuda:0",
+        "processed_tiles": 1156,
+        "valid_pixels": 156253101,
+        "nodata_pixels": 64566499,
+        "valid_fraction": 0.7076052171093508,
+        "clipped_input_values": 0,
+        "clipped_output_values": 1754488
+      },
+      "model_forward_calls": 850,
+      "output": {
+        "crs": "EPSG:32647",
+        "transform": [
+          0.35750336473755046,
+          0.0,
+          664843.75,
+          0.0,
+          -0.35750336473755046,
+          1535156.25
+        ],
+        "width": 14860,
+        "height": 14860,
+        "band_count": 8,
+        "nodata": -9999.0,
+        "dtype": "float32",
+        "units": "input digital numbers"
+      },
+      "output_size_bytes": 3902510242,
+      "seams": {
+        "sampled_boundary_count": 12,
+        "valid_pixel_pairs": 12288,
+        "weighted_cross_boundary_mae_dn": 139.29682858784994,
+        "weighted_nearby_mae_dn": 143.61871719360352,
+        "cross_to_nearby_ratio": 0.9699072050620846
+      }
+    },
+    "reference_crop": {
+      "pan_window_within_benchmarked_crop_xywh": [
+        6916,
+        6916,
+        1024,
+        1024
+      ],
+      "comparison_scope": "Same crop and checkpoint. Fixed tile core grid across halos. Whole-crop output is a numerical reference and supplies no fused ground truth.",
+      "comparison_units": "Absolute per-band differences divided by the selected source DN normalization, limited to common valid pixels.",
+      "seam_radius_in_pan_pixels": 2,
+      "whole_crop": {
+        "pipeline_wall_seconds": 2.0870747999979358,
+        "cuda_memory": {
+          "peak_allocated_mib": 868.1279296875,
+          "peak_reserved_mib": 1282.0
+        },
+        "parameters": {
+          "tile_size": 1024,
+          "halo_pixels_per_edge": 0,
+          "core_size": 1024,
+          "normalization_max_dn": 10000.0,
+          "ms_resampling": "bilinear",
+          "stitching": "overlapping context, write only each disjoint tile core",
+          "model": "GGPNet"
+        },
+        "processing": {
+          "device": "cuda:0",
+          "processed_tiles": 1,
+          "valid_pixels": 1048576,
+          "nodata_pixels": 0,
+          "valid_fraction": 1.0,
+          "clipped_input_values": 0,
+          "clipped_output_values": 11493
+        },
+        "model_forward_calls": 1,
+        "output": {
+          "crs": "EPSG:32647",
+          "transform": [
+            0.35750336473755046,
+            0.0,
+            667316.2432705249,
+            0.0,
+            -0.35750336473755046,
+            1532683.756729475
+          ],
+          "width": 1024,
+          "height": 1024,
+          "band_count": 8,
+          "nodata": -9999.0,
+          "dtype": "float32",
+          "units": "input digital numbers"
+        },
+        "output_size_bytes": 26048783,
+        "seams": {
+          "sampled_boundary_count": 0,
+          "valid_pixel_pairs": 0,
+          "weighted_cross_boundary_mae_dn": null,
+          "weighted_nearby_mae_dn": null,
+          "cross_to_nearby_ratio": null
+        }
+      },
+      "tiled": [
+        {
+          "pipeline_wall_seconds": 1.6673369999989518,
+          "cuda_memory": {
+            "peak_allocated_mib": 172.3935546875,
+            "peak_reserved_mib": 298.0
+          },
+          "parameters": {
+            "tile_size": 448,
+            "halo_pixels_per_edge": 0,
+            "core_size": 448,
+            "normalization_max_dn": 10000.0,
+            "ms_resampling": "bilinear",
+            "stitching": "overlapping context, write only each disjoint tile core",
+            "model": "GGPNet"
+          },
+          "processing": {
+            "device": "cuda:0",
+            "processed_tiles": 9,
+            "valid_pixels": 1048576,
+            "nodata_pixels": 0,
+            "valid_fraction": 1.0,
+            "clipped_input_values": 0,
+            "clipped_output_values": 12261
+          },
+          "model_forward_calls": 9,
+          "output": {
+            "crs": "EPSG:32647",
+            "transform": [
+              0.35750336473755046,
+              0.0,
+              667316.2432705249,
+              0.0,
+              -0.35750336473755046,
+              1532683.756729475
+            ],
+            "width": 1024,
+            "height": 1024,
+            "band_count": 8,
+            "nodata": -9999.0,
+            "dtype": "float32",
+            "units": "input digital numbers"
+          },
+          "output_size_bytes": 26062015,
+          "seams": {
+            "sampled_boundary_count": 4,
+            "valid_pixel_pairs": 4096,
+            "weighted_cross_boundary_mae_dn": 196.69878387451172,
+            "weighted_nearby_mae_dn": 205.76251983642578,
+            "cross_to_nearby_ratio": 0.9559505007563116
+          },
+          "normalized_absolute_delta": {
+            "overall": {
+              "valid_pixels": 1048576,
+              "mean_absolute_delta": 0.0002922734711319208,
+              "p95_absolute_delta": 0.00012911681551486254,
+              "p99_absolute_delta": 0.007859691046178341,
+              "max_absolute_delta": 0.46376103162765503
+            },
+            "seam": {
+              "valid_pixels": 16320,
+              "mean_absolute_delta": 0.012909505516290665,
+              "p95_absolute_delta": 0.03695239871740341,
+              "p99_absolute_delta": 0.06451936811208725,
+              "max_absolute_delta": 0.46376103162765503
+            },
+            "interior": {
+              "valid_pixels": 1032256,
+              "mean_absolute_delta": 9.279464575229213e-05,
+              "p95_absolute_delta": 0.00010620117245707661,
+              "p99_absolute_delta": 0.0017908394802361727,
+              "max_absolute_delta": 0.08067536354064941
+            }
+          }
+        },
+        {
+          "pipeline_wall_seconds": 1.6950265000014042,
+          "cuda_memory": {
+            "peak_allocated_mib": 224.6279296875,
+            "peak_reserved_mib": 398.0
+          },
+          "parameters": {
+            "tile_size": 512,
+            "halo_pixels_per_edge": 32,
+            "core_size": 448,
+            "normalization_max_dn": 10000.0,
+            "ms_resampling": "bilinear",
+            "stitching": "overlapping context, write only each disjoint tile core",
+            "model": "GGPNet"
+          },
+          "processing": {
+            "device": "cuda:0",
+            "processed_tiles": 9,
+            "valid_pixels": 1048576,
+            "nodata_pixels": 0,
+            "valid_fraction": 1.0,
+            "clipped_input_values": 0,
+            "clipped_output_values": 11501
+          },
+          "model_forward_calls": 9,
+          "output": {
+            "crs": "EPSG:32647",
+            "transform": [
+              0.35750336473755046,
+              0.0,
+              667316.2432705249,
+              0.0,
+              -0.35750336473755046,
+              1532683.756729475
+            ],
+            "width": 1024,
+            "height": 1024,
+            "band_count": 8,
+            "nodata": -9999.0,
+            "dtype": "float32",
+            "units": "input digital numbers"
+          },
+          "output_size_bytes": 26049513,
+          "seams": {
+            "sampled_boundary_count": 4,
+            "valid_pixel_pairs": 4096,
+            "weighted_cross_boundary_mae_dn": 144.56118392944336,
+            "weighted_nearby_mae_dn": 152.6567153930664,
+            "cross_to_nearby_ratio": 0.9469690446124276
+          },
+          "normalized_absolute_delta": {
+            "overall": {
+              "valid_pixels": 1048576,
+              "mean_absolute_delta": 3.267546708229929e-05,
+              "p95_absolute_delta": 8.625488408142701e-05,
+              "p99_absolute_delta": 0.00012403565051499754,
+              "max_absolute_delta": 0.00047817383892834187
+            },
+            "seam": {
+              "valid_pixels": 16320,
+              "mean_absolute_delta": 3.428402851568535e-05,
+              "p95_absolute_delta": 9.196167229674757e-05,
+              "p99_absolute_delta": 0.00012835973757319152,
+              "max_absolute_delta": 0.00037507322849705815
+            },
+            "interior": {
+              "valid_pixels": 1032256,
+              "mean_absolute_delta": 3.2650033972458914e-05,
+              "p95_absolute_delta": 8.615722617832944e-05,
+              "p99_absolute_delta": 0.00012396239617373794,
+              "max_absolute_delta": 0.00047817383892834187
+            }
+          }
+        }
+      ]
+    }
+  }
+}

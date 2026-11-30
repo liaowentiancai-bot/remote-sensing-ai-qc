@@ -2,6 +2,8 @@
 
 以下命令从仓库根目录执行。首页的主要实测数字对应这里的完整方法、参数和数据说明。 [返回项目首页](../README.md)
 
+[公开实验数据](results/README.md)提供逐图 CSV、逐批 GPU 计时、实景报告和数据与权重摘要。[CPU 小样本](quickstart_sample.md)可以用本机生成的输入和权重试跑工作台的融合、报告和下载流程。
+
 ## 多模态复核
 
 1. 从首页打开归档校准裁片，也可以在一项已完成的融合任务中选择「送去视觉复核」。普通融合结果会缩放至长边最多 512 像素，并在匹配的原始、融合预览上检查有重叠的候选区域。框坐标以页面预览的像素网格为准。
@@ -88,7 +90,7 @@ python -m pip install -r requirements.txt
 
 | 方法 | PSNR ↑ | SAM ↓ | ERGAS ↓ |
 | --- | ---: | ---: | ---: |
-| 上采样多光谱 LMS | 27.0731 dB | 5.8341° | 7.1283 |
+| 归档 H5 自带的 LMS | 27.0731 dB | 5.8341° | 7.1283 |
 | Sobel 引导 | 29.6780 dB | 6.1231° | 5.2578 |
 | 原始 PAN 引导 | 30.5843 dB | 5.8314° | 4.7783 |
 
@@ -136,7 +138,7 @@ python -m tools.benchmark_large_scene --source-dir outputs/large-scene/full/sour
 | ONNX Runtime FP32 | 171.34 | 321.5 MiB | 177.09 | 707.5 MiB |
 | ONNX Runtime FP16 | 455.90 | 239.5 MiB | 757.91 | 371.5 MiB |
 
-单块请求下 PyTorch FP16 比同批量 FP32 快 2.31 倍。Batch 4 的 ONNX FP16 吞吐最高，为实测最快 FP32 配置的 3.08 倍，但显存多 128 MiB。相对同批量 PyTorch FP32 的逐图 PSNR 最大绝对变化约 0.00064 dB。ONNX 首次推理约 52–61 秒。这些数字适用于图块推理，完整影像的载入、掩膜、拼接和 GeoTIFF 压缩由原生资产基准单独测量。复跑命令和运行时探测见 [部署基准](../deployment_benchmark.md)。
+同为 FP16、每批 4 张时，ONNX Runtime CUDA 测得 **757.91 图块/秒**，PyTorch CUDA 为 **562.10 图块/秒**，稳态吞吐比约 **1.35×**。相对同批量 PyTorch FP32 的逐图 PSNR 最大绝对变化约 0.00064 dB。ONNX 首次推理约 52–61 秒。完整影像的载入、掩膜、拼接和 GeoTIFF 压缩由原生资产基准单独测量。 [逐批计时](results/cuda_inference.json) · [部署基准](../deployment_benchmark.md)
 
 ## 复现和学习
 
@@ -155,7 +157,7 @@ python -m tools.import_h5_scenes --data-file data/test_wv3.h5 --indices 0 4 7 12
 python -m pytest -q
 ```
 
-从 [Sobel 固定核](../model/blocks.py)、[网络前向](../model/network.py) 到 [评测指标](../metrics.py) 依次读。先手算一个 3×3 图块的梯度，再跟踪 PAN 和 LMS 的形状，最后用逐图 CSV 选一个 PSNR 改善而 SAM 变差的样本，解释空间细节与光谱保真为何需要分开衡量。进阶实验和工作台设计见 [portfolio_upgrade_plan.md](../portfolio_upgrade_plan.md)。
+从 [Sobel 固定核](../model/blocks.py)、[网络前向](../model/network.py) 到 [评测指标](../metrics.py) 依次读。先手算一个 3×3 图块的梯度，再跟踪 PAN 和 LMS 的形状，最后用[逐图 CSV](results/wv3_per_image.csv)选一个 PSNR 改善而 SAM 变差的样本，解释空间细节与光谱保真为何需要分开衡量。工作台结构见[项目实现](../README.md#项目实现)。
 
 ### 三个工程问题
 

@@ -1,0 +1,995 @@
+{
+  "experiment_version": "wv3-local-qc-gate-v1",
+  "total_cases": 99,
+  "case_definition": "One unmodified fused control, one local seam, and one local ghost injection per archived WV3 source chip.",
+  "ground_truth": "Defect labels describe programmatic injections only. Controls have no independent human defect-free label.",
+  "split_evidence": "Fitting and calibration use disjoint chip indices. Holdout uses a separately archived H5 file. Exact selected crop hashes do not overlap. Neither file identifies geographic scenes or acquisition events.",
+  "fit_source": {
+    "name": "train_wv3.h5",
+    "sha256": "ba883e57408d1f3c2263cc2818a9fbbf2dbe8e62554c531288f9e8bf9f59dc87",
+    "indices": [
+      966,
+      772,
+      315,
+      810,
+      241,
+      623,
+      754,
+      723,
+      155,
+      422,
+      247
+    ]
+  },
+  "calibration_source": {
+    "name": "train_wv3.h5",
+    "sha256": "ba883e57408d1f3c2263cc2818a9fbbf2dbe8e62554c531288f9e8bf9f59dc87",
+    "indices": [
+      607,
+      171,
+      476,
+      132,
+      197,
+      824
+    ]
+  },
+  "holdout_source": {
+    "name": "valid_wv3.h5",
+    "sha256": "00db0d62f63693410935208e287aea21a736d11840d92eedd2d093c99be5314a",
+    "indices": [
+      14,
+      9,
+      17,
+      10,
+      3,
+      8,
+      16,
+      2,
+      6,
+      5,
+      13,
+      18,
+      15,
+      19,
+      11,
+      1
+    ],
+    "excluded_prior_demo_indices": [
+      0,
+      4,
+      7,
+      12
+    ]
+  },
+  "metrics": {
+    "fit": {
+      "review_all": {
+        "cases": 33,
+        "known_defects": 22,
+        "manual_candidates": 33,
+        "known_defects_routed": 22,
+        "known_defects_missed": 0,
+        "controls_routed": 11,
+        "review_fraction": 1.0,
+        "workload_reduction_vs_review_all": 0.0,
+        "known_defect_recall": 1.0,
+        "missed_by_type": {
+          "seam": 0,
+          "ghost": 0
+        }
+      },
+      "rules": {
+        "cases": 33,
+        "known_defects": 22,
+        "manual_candidates": 8,
+        "known_defects_routed": 8,
+        "known_defects_missed": 14,
+        "controls_routed": 0,
+        "review_fraction": 0.24242424242424243,
+        "workload_reduction_vs_review_all": 0.7575757575757576,
+        "known_defect_recall": 0.36363636363636365,
+        "missed_by_type": {
+          "seam": 4,
+          "ghost": 10
+        }
+      },
+      "light_gate": {
+        "cases": 33,
+        "known_defects": 22,
+        "manual_candidates": 19,
+        "known_defects_routed": 18,
+        "known_defects_missed": 4,
+        "controls_routed": 1,
+        "review_fraction": 0.5757575757575758,
+        "workload_reduction_vs_review_all": 0.4242424242424242,
+        "known_defect_recall": 0.8181818181818182,
+        "missed_by_type": {
+          "seam": 2,
+          "ghost": 2
+        }
+      },
+      "rules_or_light_gate": {
+        "cases": 33,
+        "known_defects": 22,
+        "manual_candidates": 19,
+        "known_defects_routed": 18,
+        "known_defects_missed": 4,
+        "controls_routed": 1,
+        "review_fraction": 0.5757575757575758,
+        "workload_reduction_vs_review_all": 0.4242424242424242,
+        "known_defect_recall": 0.8181818181818182,
+        "missed_by_type": {
+          "seam": 2,
+          "ghost": 2
+        }
+      }
+    },
+    "calibration": {
+      "review_all": {
+        "cases": 18,
+        "known_defects": 12,
+        "manual_candidates": 18,
+        "known_defects_routed": 12,
+        "known_defects_missed": 0,
+        "controls_routed": 6,
+        "review_fraction": 1.0,
+        "workload_reduction_vs_review_all": 0.0,
+        "known_defect_recall": 1.0,
+        "missed_by_type": {
+          "seam": 0,
+          "ghost": 0
+        }
+      },
+      "rules": {
+        "cases": 18,
+        "known_defects": 12,
+        "manual_candidates": 1,
+        "known_defects_routed": 1,
+        "known_defects_missed": 11,
+        "controls_routed": 0,
+        "review_fraction": 0.05555555555555555,
+        "workload_reduction_vs_review_all": 0.9444444444444444,
+        "known_defect_recall": 0.08333333333333333,
+        "missed_by_type": {
+          "seam": 5,
+          "ghost": 6
+        }
+      },
+      "light_gate": {
+        "cases": 18,
+        "known_defects": 12,
+        "manual_candidates": 17,
+        "known_defects_routed": 12,
+        "known_defects_missed": 0,
+        "controls_routed": 5,
+        "review_fraction": 0.9444444444444444,
+        "workload_reduction_vs_review_all": 0.05555555555555558,
+        "known_defect_recall": 1.0,
+        "missed_by_type": {
+          "seam": 0,
+          "ghost": 0
+        }
+      },
+      "rules_or_light_gate": {
+        "cases": 18,
+        "known_defects": 12,
+        "manual_candidates": 17,
+        "known_defects_routed": 12,
+        "known_defects_missed": 0,
+        "controls_routed": 5,
+        "review_fraction": 0.9444444444444444,
+        "workload_reduction_vs_review_all": 0.05555555555555558,
+        "known_defect_recall": 1.0,
+        "missed_by_type": {
+          "seam": 0,
+          "ghost": 0
+        }
+      }
+    },
+    "holdout": {
+      "review_all": {
+        "cases": 48,
+        "known_defects": 32,
+        "manual_candidates": 48,
+        "known_defects_routed": 32,
+        "known_defects_missed": 0,
+        "controls_routed": 16,
+        "review_fraction": 1.0,
+        "workload_reduction_vs_review_all": 0.0,
+        "known_defect_recall": 1.0,
+        "missed_by_type": {
+          "seam": 0,
+          "ghost": 0
+        }
+      },
+      "rules": {
+        "cases": 48,
+        "known_defects": 32,
+        "manual_candidates": 7,
+        "known_defects_routed": 7,
+        "known_defects_missed": 25,
+        "controls_routed": 0,
+        "review_fraction": 0.14583333333333334,
+        "workload_reduction_vs_review_all": 0.8541666666666666,
+        "known_defect_recall": 0.21875,
+        "missed_by_type": {
+          "seam": 10,
+          "ghost": 15
+        }
+      },
+      "light_gate": {
+        "cases": 48,
+        "known_defects": 32,
+        "manual_candidates": 25,
+        "known_defects_routed": 23,
+        "known_defects_missed": 9,
+        "controls_routed": 2,
+        "review_fraction": 0.5208333333333334,
+        "workload_reduction_vs_review_all": 0.47916666666666663,
+        "known_defect_recall": 0.71875,
+        "missed_by_type": {
+          "seam": 8,
+          "ghost": 1
+        }
+      },
+      "rules_or_light_gate": {
+        "cases": 48,
+        "known_defects": 32,
+        "manual_candidates": 25,
+        "known_defects_routed": 23,
+        "known_defects_missed": 9,
+        "controls_routed": 2,
+        "review_fraction": 0.5208333333333334,
+        "workload_reduction_vs_review_all": 0.47916666666666663,
+        "known_defect_recall": 0.71875,
+        "missed_by_type": {
+          "seam": 8,
+          "ghost": 1
+        }
+      }
+    }
+  },
+  "holdout_uncertainty": {
+    "review_all": {
+      "cluster_bootstrap_review_fraction_95": [
+        1.0,
+        1.0
+      ],
+      "cluster_bootstrap_known_defect_miss_fraction_95": [
+        0.0,
+        0.0
+      ],
+      "cluster_bootstrap_review_fraction_minus_rules_95": [
+        0.75,
+        0.9375
+      ],
+      "chips_with_any_known_miss": 0,
+      "zero_observed_miss_chip_one_sided_95_upper": null
+    },
+    "rules": {
+      "cluster_bootstrap_review_fraction_95": [
+        0.0625,
+        0.25
+      ],
+      "cluster_bootstrap_known_defect_miss_fraction_95": [
+        0.625,
+        0.90625
+      ],
+      "cluster_bootstrap_review_fraction_minus_rules_95": [
+        0.0,
+        0.0
+      ],
+      "chips_with_any_known_miss": 15,
+      "zero_observed_miss_chip_one_sided_95_upper": null
+    },
+    "light_gate": {
+      "cluster_bootstrap_review_fraction_95": [
+        0.4166666666666667,
+        0.6458333333333334
+      ],
+      "cluster_bootstrap_known_defect_miss_fraction_95": [
+        0.15625,
+        0.40625
+      ],
+      "cluster_bootstrap_review_fraction_minus_rules_95": [
+        0.25,
+        0.5208333333333334
+      ],
+      "chips_with_any_known_miss": 9,
+      "zero_observed_miss_chip_one_sided_95_upper": null
+    },
+    "rules_or_light_gate": {
+      "cluster_bootstrap_review_fraction_95": [
+        0.4166666666666667,
+        0.6458333333333334
+      ],
+      "cluster_bootstrap_known_defect_miss_fraction_95": [
+        0.15625,
+        0.40625
+      ],
+      "cluster_bootstrap_review_fraction_minus_rules_95": [
+        0.25,
+        0.5208333333333334
+      ],
+      "chips_with_any_known_miss": 9,
+      "zero_observed_miss_chip_one_sided_95_upper": null
+    }
+  },
+  "uncertainty_scope": "Descriptive source-chip bootstrap. The zero-miss upper bound assumes independent chips; undocumented geography and synthetic perturbations limit inference.",
+  "workload_scope": "A manual candidate is a routed tile. Review-all needs one review per case by definition. Routing a labeled defect is not the same as a human detecting it. This deliberately enriched sample is not an operational prevalence estimate.",
+  "checkpoint_sha256": "10365b2b23ab3cbe728fa2c294b1d90156073a8aa7c51761b86f1eada1bfb198",
+  "holdout_cases": [
+    {
+      "case_id": "dd78e5db5c12e578",
+      "source_index": 14,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.6402673057273194,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "22c1c6ffcdf56a88",
+      "source_index": 14,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.7299123494409636,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "aeec8a521c11b79b",
+      "source_index": 14,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.9741578449651308,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "df4211bfd0791e18",
+      "source_index": 9,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.2422787807536515,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "92f84c4247e3b4c0",
+      "source_index": 9,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.8860873824620318,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "d430b4fb94022404",
+      "source_index": 9,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.6706491748514001,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "7e35154d4a088893",
+      "source_index": 17,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.5635004993013403,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "6c102c69ed002385",
+      "source_index": 17,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.592330049732828,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "4032562a00c58de7",
+      "source_index": 17,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.7390540240799887,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "8506eb77e33f0be4",
+      "source_index": 10,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.8364219870392716,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "1c9a4ed2c029a92b",
+      "source_index": 10,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.8378064895879861,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "8e3f0c000f738ca2",
+      "source_index": 10,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.9905409342553482,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "25a935778c2e3648",
+      "source_index": 3,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.46109683006551266,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "b376b9a4074fe8d3",
+      "source_index": 3,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.9978521698889683,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "e501500796efbaf0",
+      "source_index": 3,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.6803152188600122,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "ddb43a9bf1d59df8",
+      "source_index": 8,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.2585925256003873,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "5dd2c7a0c40a1420",
+      "source_index": 8,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.9984081476835851,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "1d9543fa0e6922c4",
+      "source_index": 8,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.722882969035256,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "f553f03280fccd39",
+      "source_index": 16,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4839493550822889,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "7b5950b82c4b37b8",
+      "source_index": 16,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4922617684526493,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "d1f26705f8900636",
+      "source_index": 16,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.8174259036231046,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "02bacc6e8c49cc2a",
+      "source_index": 2,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4144662301035429,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "e62144458e571a4b",
+      "source_index": 2,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.41278215070182744,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "cc1c8de6f575b185",
+      "source_index": 2,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.9864183002767267,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "7ab046acbf91413f",
+      "source_index": 6,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.27907965584037536,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "5c0b9a91067387b0",
+      "source_index": 6,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.9964781294594918,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "6bc9257c25ebc0cf",
+      "source_index": 6,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.908146846027544,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "a9fb6223e42aa6fd",
+      "source_index": 5,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4847329469489546,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "93af67fffe0ea063",
+      "source_index": 5,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.3916806833819081,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "8fb4425962bcfdef",
+      "source_index": 5,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.980797974004351,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "9db23bb5c2385215",
+      "source_index": 13,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.29673265956007017,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "bbaf2a46052b729a",
+      "source_index": 13,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.944292619637367,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "95ef3ca79eeaa531",
+      "source_index": 13,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.26074038486745793,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "2b963d29e6bbefc3",
+      "source_index": 18,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.343680575843331,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "b182133912815d2f",
+      "source_index": 18,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.34159621446511934,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "2add797a3aba705f",
+      "source_index": 18,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.8733637997050444,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "223ce6baeb1cae8e",
+      "source_index": 15,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.5447084636767114,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "b1795da984515617",
+      "source_index": 15,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.6170730946584925,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "e772a53c317b243f",
+      "source_index": 15,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.9783661057465168,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "d0923e13cc299edd",
+      "source_index": 19,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4520409396472263,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "0eccde5cad32955b",
+      "source_index": 19,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.4509722267051881,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "ea85c08d20050028",
+      "source_index": 19,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.8663247202359573,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "ea8113d33d4876ad",
+      "source_index": 11,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.49347427618237316,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "f4bea9d6399314a2",
+      "source_index": 11,
+      "target": "seam",
+      "rules_label": "seam",
+      "forced_review": false,
+      "gate_score": 0.9270275462481625,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "d31709003c5b42e0",
+      "source_index": 11,
+      "target": "ghost",
+      "rules_label": "ghost",
+      "forced_review": false,
+      "gate_score": 0.991259322243329,
+      "routes": {
+        "review_all": true,
+        "rules": true,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    },
+    {
+      "case_id": "7899452ef757304a",
+      "source_index": 1,
+      "target": "unmodified",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.49158183528846455,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "9e332907423cb22b",
+      "source_index": 1,
+      "target": "seam",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.49193535014109,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": false,
+        "rules_or_light_gate": false
+      }
+    },
+    {
+      "case_id": "78a331341cb549be",
+      "source_index": 1,
+      "target": "ghost",
+      "rules_label": "clear",
+      "forced_review": false,
+      "gate_score": 0.9372414603301622,
+      "routes": {
+        "review_all": true,
+        "rules": false,
+        "light_gate": true,
+        "rules_or_light_gate": true
+      }
+    }
+  ]
+}
